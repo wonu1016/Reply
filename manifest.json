@@ -1,0 +1,24 @@
+{
+    "manifest_version": 3,
+    "name": "실시간 댓글 순화기 (v1.5)",
+    "version": "1.5.0",
+    "description": "유튜브의 댓글/답글/쇼츠 댓글을 실시간 감지하여 판별하고, 순화문·답글 초안까지 제공합니다.",
+    "permissions": ["storage"],
+    "host_permissions": ["https://let-advertisement-arrangements-physically.trycloudflare.com/*"],
+    "action": {
+      "default_title": "실시간 댓글 순화기",
+      "default_popup": "popup.html"
+    },
+    "content_scripts": [
+      {
+        "matches": [
+          "*://*.youtube.com/watch*",
+          "*://*.youtube.com/shorts/*",
+          "*://m.youtube.com/watch*",
+          "*://m.youtube.com/shorts/*"
+        ],
+        "js": ["content.js"],
+        "run_at": "document_idle"
+      }
+    ]
+  }
